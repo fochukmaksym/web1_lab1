@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>SVG</title>
+</head>
+<body>
+
+    <h3>1-2. Статичне зображення та текст по кривій</h3>
+    <svg version="1.1" baseProfile="full" xmlns="http://www.w3.org/2000/svg" width="620" height="440">
+<!--рамка-->
+        <rect x="0" y="0" width="620" height="440" fill="none" stroke="black" stroke-width="2"/>
+
+<!--текст по кривій-->
+        <defs>
+            <path id="curvePath" d="M 110,415 Q 310,365 510,415" fill="none"/>
+        </defs>
+        <text fill="black" font-size="16" font-weight="bold">
+            <textPath href="#curvePath" startOffset="50%" text-anchor="middle">
+                Векторна графіка SVG 
+            </textPath>
+        </text>
+
+<!--фігури-->
+        <g fill="blue" stroke="black" stroke-width="1.5">
+            <circle cx="120" cy="120" r="60"/>
+            <rect x="60" y="180" width="120" height="60"/>
+            <circle cx="300" cy="120" r="60"/>
+            <rect x="360" y="60" width="60" height="60"/>
+            <rect x="420" y="120" width="60" height="60"/>
+            <rect x="240" y="240" width="60" height="60"/>
+            <rect x="300" y="300" width="120" height="60"/>
+            <rect x="480" y="240" width="60" height="60"/>
+            <polygon points="420,180 480,240 420,300 360,240"/>
+        </g>
+
+<!--координатні осі-->
+        <g stroke="black" stroke-width="2">
+            <line x1="25" y1="180" x2="585" y2="180"/>
+            <polygon points="585,180 575,175 575,185" fill="black"/>
+            <line x1="240" y1="380" x2="240" y2="20"/>
+            <polygon points="240,20 235,30 245,30" fill="black"/>
+
+<!--штрихи х-->
+            <line x1="60" y1="165" x2="60" y2="180"/>
+            <line x1="120" y1="165" x2="120" y2="180"/>
+            <line x1="180" y1="165" x2="180" y2="180"/>
+            <line x1="300" y1="165" x2="300" y2="180"/>
+            <line x1="360" y1="165" x2="360" y2="180"/>
+            <line x1="420" y1="165" x2="420" y2="180"/>
+            <line x1="480" y1="165" x2="480" y2="180"/>
+            <line x1="540" y1="165" x2="540" y2="180"/>
+
+<!--штрихи у-->
+            <line x1="240" y1="60" x2="255" y2="60"/>
+            <line x1="240" y1="120" x2="255" y2="120"/>
+            <line x1="225" y1="240" x2="240" y2="240"/>
+            <line x1="225" y1="300" x2="240" y2="300"/>
+            <line x1="225" y1="360" x2="240" y2="360"/>
+        </g>
+
+<!--підписи координат-->
+        <g font-family="Times New Roman, serif" font-size="16" fill="black">
+            <text x="575" y="202">X</text>
+            <text x="252" y="35">Y</text>
+            <text x="38" y="200">-3</text>
+            <text x="182" y="200">-1</text>
+            <text x="225" y="200">0</text>
+            <text x="295" y="200">1</text>
+            <text x="355" y="200">2</text>
+            <text x="415" y="200">3</text>
+            <text x="475" y="200">4</text>
+            <text x="535" y="200">5</text>
+            <text x="225" y="65">2</text>
+            <text x="225" y="125">1</text>
+            <text x="210" y="245">-1</text>
+            <text x="210" y="305">-2</text>
+            <text x="210" y="365">-3</text>
+        </g>
+    </svg>
+
+    <h3>3. Динамічна анімація фігур у часі</h3>
+    <svg version="1.1" baseProfile="full" xmlns="http://www.w3.org/2000/svg" width="620" height="400">
+        <rect x="0" y="0" width="620" height="400" fill="none" stroke="black" stroke-width="2"/>
+
+        <g stroke="#888888" stroke-width="1" stroke-dasharray="4,4">
+            <line x1="25" y1="180" x2="585" y2="180"/>
+            <line x1="240" y1="380" x2="240" y2="20"/>
+        </g>
+
+<!-- 3.1. зміна кольору-->
+        <circle cx="120" cy="120" r="60" fill="blue" stroke="black" stroke-width="1.5">
+            <animate attributeName="fill" values="blue; red; green; yellow; blue" dur="4s" repeatCount="indefinite"/>
+        </circle>
+
+<!-- 3.2. переміщення-->
+        <rect x="60" y="180" width="120" height="60" fill="blue" stroke="black" stroke-width="1.5">
+            <animateTransform attributeName="transform" type="translate" values="0 0; 45 0; -25 0; 0 0" dur="3.5s" repeatCount="indefinite"/>
+        </rect>
+
+<!-- 3.3. обертання-->
+        <polygon points="420,180 480,240 420,300 360,240" fill="blue" stroke="black" stroke-width="1.5">
+            <animateTransform attributeName="transform" type="rotate" from="0 420 240" to="360 420 240" dur="5s" repeatCount="indefinite"/>
+        </polygon>
+
+<!-- 3.4. зміна розміру-->
+        <g transform="translate(300, 120)">
+            <circle cx="0" cy="0" r="60" fill="blue" stroke="black" stroke-width="1.5">
+                <animateTransform attributeName="transform" type="scale" values="1; 0.65; 1.15; 1" dur="3s" repeatCount="indefinite"/>
+            </circle>
+        </g>
+
+<!-- 3.5. перекручування-->
+        <rect x="360" y="60" width="60" height="60" fill="blue" stroke="black" stroke-width="1.5">
+            <animateTransform attributeName="transform" type="skewX" values="0; 20; -20; 0" dur="3s" repeatCount="indefinite"/>
+        </rect>
+
+<!--інші фігури з малюнка-->
+        <rect x="420" y="120" width="60" height="60" fill="blue" stroke="black" stroke-width="1.5"/>
+        <rect x="240" y="240" width="60" height="60" fill="blue" stroke="black" stroke-width="1.5"/>
+        <rect x="300" y="300" width="120" height="60" fill="blue" stroke="black" stroke-width="1.5"/>
+        <rect x="480" y="240" width="60" height="60" fill="blue" stroke="black" stroke-width="1.5"/>
+        
+    </svg>
+
+</body>
+</html>
