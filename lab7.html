@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна робота №7 — JavaScript </title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 25px;
+            background-color: #f7f9fa;
+            color: #222;
+        }
+        section {
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+        }
+        .form-box {
+            border: 1px solid #888;
+            padding: 12px;
+            margin-top: 10px;
+            background-color: #fafafa;
+        }
+        button {
+            padding: 6px 14px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<!-- ЗАВДАННЯ 1 (для всіх): Обробка подій головного вікна у тезі <body> -->
+<body onload="onPageLoad()" onunload="onPageUnload()" onresize="onPageResize()">
+
+    <!-- ЗАВДАННЯ 2 (для всіх): Події текстових тегів та зміна стилів     -->
+    <section>
+        <h2>Завдання 2 — Події текстових елементів</h2>
+        <h1 id="demoH1"
+            onclick="handleH1Click(this)"
+            ondblclick="handleH1DblClick(this)">
+            Натисни або двічі клацни по цьому заголовку
+        </h1>
+        <p>
+            Звичайний текст і виділений фрагмент:
+            <b id="demoBold"
+               onmouseover="handleBoldOver(this)"
+               onmouseout="handleBoldOut(this)">
+                наведи курсор на цей жирний текст
+            </b>
+            та <i id="demoItalic" onclick="handleItalicClick(this)">курсив </i>.
+        </p>
+        <div id="eventLog" style="color: #005a9c; font-weight: bold; margin-top: 8px;"></div>
+    </section>
+
+    <!-- ЗАВДАННЯ 3.6: Форма з кнопкою Run Task (кількість форм на сторінці) -->
+    <section>
+        <h2>Завдання 3.6 — Кількість форм на сторінці</h2>
+        <form id="taskForm" name="taskForm" class="form-box">
+            <label for="formsCountOutput">Результат виконання (кількість форм):</label><br>
+            <input type="text" id="formsCountOutput" readonly size="45" placeholder="Натисніть Run Task"><br>
+            <button type="button" onclick="runTask()">Run Task</button>
+        </form>
+    </section>
+
+    <!-- Допоміжна форма №2 (щоб на сторінці було кілька форм для перевірки 3.6) -->
+    <section>
+        <h2>Додаткова форма (для перевірки завдання 3.6)</h2>
+        <form id="extraForm" name="extraForm" class="form-box">
+            <label for="noteInput">Примітка:</label>
+            <input type="text" id="noteInput" placeholder="Додаткова форма">
+        </form>
+    </section>
+
+    <!-- ЗАВДАННЯ 5.1: Форма пошуку інформації (кількість слів регулярним виразом) -->
+    <section>
+        <h2>Завдання 5.1 — Підрахунок кількості слів (регулярні вирази)</h2>
+        <form id="regexForm" name="regexForm" class="form-box">
+            <label for="sourceText">Введіть вхідний текст:</label><br>
+            <textarea id="sourceText" rows="4" cols="60" placeholder="Введіть текст українською або англійською мовою..."></textarea><br>
+            <button type="button" onclick="countWords()">Пошук інформації (підрахувати слова)</button>
+            <p id="wordCountResult"><b>Кількість слів:</b> —</p>
+        </form>
+    </section>
+
+    <script>
+        //ЗАВДАННЯ 1: Обробники подій тегу <body>
+        function onPageLoad() {
+            alert("Подія onload (Завдання 1): сторінку повністю завантажено.");
+        }
+
+        function onPageUnload() {
+            console.log("Подія onunload (Завдання 1): користувач залишає сторінку.");
+        }
+
+        function onPageResize() {
+            console.log("Подія onresize (Завдання 1): розмір вікна змінено на " + window.innerWidth + "x" + window.innerHeight);
+        }
+
+        //ЗАВДАННЯ 2: Обробники подій текстових тегів та зміна стилів
+        function handleH1Click(el) {
+            el.style.color = "#b22222";
+            el.style.backgroundColor = "#ffe4e1";
+            document.getElementById("eventLog").textContent = "Завдання 2 (onclick): змінено колір тексту та фон.";
+        }
+
+        function handleH1DblClick(el) {
+            el.style.color = "#006400";
+            el.style.fontStyle = "italic";
+            document.getElementById("eventLog").textContent = "Завдання 2 (ondblclick): змінено колір та курсив.";
+        }
+
+        function handleBoldOver(el) {
+            el.style.color = "#005a9c";
+            el.style.textDecoration = "underline";
+            document.getElementById("eventLog").textContent = "Завдання 2 (onmouseover): курсор наведено.";
+        }
+
+        function handleBoldOut(el) {
+            el.style.color = "#222";
+            el.style.textDecoration = "none";
+            document.getElementById("eventLog").textContent = "Завдання 2 (onmouseout): курсор прибрано.";
+        }
+
+        function handleItalicClick(el) {
+            el.style.backgroundColor = "#fff3cd";
+            el.style.padding = "2px 4px";
+            document.getElementById("eventLog").textContent = "Завдання 2 (onclick): виділено фон елемента.";
+        }
+
+        //ЗАВДАННЯ 3.6: Підрахунок кількості форм на сторінці
+        function runTask() {
+            let formsCount = document.forms.length;
+            let message = "Кількість форм на сторінці (Завдання 3.6): " + formsCount;
+
+            document.getElementById("formsCountOutput").value = message;
+            console.log(message);
+            alert(message);
+        }
+
+        //ЗАВДАННЯ 5.1: Підрахунок кількості слів через регулярний вираз
+        function countWords() {
+            let text = document.getElementById("sourceText").value.trim();
+
+            if (text === "") {
+                document.getElementById("wordCountResult").innerHTML = "<b>Кількість слів (Завдання 5.1):</b> 0 (текст не введено)";
+                return;
+            }
+
+            let words = text.match(/[\p{L}\p{N}]+/gu);
+            let count = words ? words.length : 0;
+
+            document.getElementById("wordCountResult").innerHTML = "<b>Кількість слів (Завдання 5.1):</b> " + count;
+        }
+    </script>
+
+</body>
+</html>
