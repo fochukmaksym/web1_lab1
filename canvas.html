@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна робота №8 — Растрова графіка на Canvas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f6f8;
+        }
+        canvas {
+            border: 1px dashed red;
+            background-color: #ffffff;
+            display: block;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        button {
+            padding: 7px 14px;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Лабораторна робота №8 — Растрова графіка</h2>
+    <p>Натисніть на полотно або кнопку, щоб перемістити та трансформувати фігури.</p>
+
+    <button type="button" onclick="toggleTransform()">Трансформувати та перемістити</button>
+    <button type="button" onclick="resetScene()">Скинути</button>
+
+    <canvas id="drawingCanvas" width="800" height="500">
+        Браузер не підтримує тег canvas
+    </canvas>
+
+    <script>
+        var canvas, context;
+        var xc = 240;   // Початок координат (0,0) по X
+        var yc = 180;   // Початок координат (0,0) по Y
+        var koef = 60;  // 1 = 60 пікселів
+
+        // Змінні для переміщення та трансформації
+        var transformed = false;
+        var shiftX = 0;
+        var shiftY = 0;
+        var angle = 0;
+        var scaleVal = 1;
+        var skewVal = 0;
+
+        window.onload = function () {
+            canvas = document.getElementById("drawingCanvas");
+            context = canvas.getContext("2d");
+
+            //натискання миші на полотно
+            canvas.addEventListener("mousedown", toggleTransform, false);
+
+            drawAll();
+        };
+
+        //переміщення та трансформації фігур
+        function toggleTransform() {
+            transformed = !transformed;
+
+            if (transformed) {
+                shiftX = 25;           //по X
+                shiftY = -10;          //по Y
+                angle = Math.PI / 4;   //поворот на 45 градусів
+                scaleVal = 1.2;        //збільшення масштабу
+                skewVal = 0.3;         //скошування
+            } else {
+                shiftX = 0;
+                shiftY = 0;
+                angle = 0;
+                scaleVal = 1;
+                skewVal = 0;
+            }
+
+            drawAll();
+        }
+
+        //повернення початкового положення
+        function resetScene() {
+            transformed = false;
+            shiftX = 0;
+            shiftY = 0;
+            angle = 0;
+            scaleVal = 1;
+            skewVal = 0;
+            drawAll();
+        }
+
+        //очищення
+        function drawAll() {
+            context.clearRect(0, 0, canvas.width, canvas.height);
+
+            //1. Координатні осі X та Y
+            context.strokeStyle = "#000000";
+            context.fillStyle = "#000000";
+            context.lineWidth = 2;
+            context.font = "13px Arial";
+
+            //вісь X
+            context.beginPath();
+            context.moveTo(20, yc);
+            context.lineTo(xc + 6 * koef, yc);
+            context.lineTo(xc + 6 * koef - 10, yc - 6);
+            context.moveTo(xc + 6 * koef, yc);
+            context.lineTo(xc + 6 * koef - 10, yc + 6);
+            context.stroke();
+            context.fillText("X", xc + 6 * koef + 8, yc + 5);
+
+            //вісь Y
+            context.beginPath();
+            context.moveTo(xc, yc + 3.8 * koef);
+            context.lineTo(xc, yc - 2.8 * koef);
+            context.lineTo(xc - 6, yc - 2.8 * koef + 10);
+            context.moveTo(xc, yc - 2.8 * koef);
+            context.lineTo(xc + 6, yc - 2.8 * koef + 10);
+            context.stroke();
+            context.fillText("Y", xc + 10, yc - 2.8 * koef + 5);
+
+            //поділки по X
+            context.lineWidth = 1.5;
+            for (var i = -3; i <= 5; i++) {
+                var px = xc + i * koef;
+                context.beginPath();
+                context.moveTo(px, yc - 5);
+                context.lineTo(px, yc + 5);
+                context.stroke();
+                if (i !== 0) {
+                    context.fillText(i, px - 4, yc + 18);
+                }
+            }
+
+            //поділки по Y
+            for (var j = -3; j <= 2; j++) {
+                var py = yc - j * koef;
+                context.beginPath();
+                context.moveTo(xc - 5, py);
+                context.lineTo(xc + 5, py);
+                context.stroke();
+                if (j !== 0) {
+                    context.fillText(j, xc - 18, py + 4);
+                }
+            }
+            context.fillText("0", xc - 14, yc + 15);
+
+            //2. фігури
+            context.fillStyle = "#0000ff";
+            context.strokeStyle = "#000000";
+            context.lineWidth = 1.5;
+
+            //ліве коло (переміщується)
+            context.beginPath();
+            context.arc(xc - 2 * koef + shiftX, yc - 1 * koef + shiftY, 1 * koef, 0, 2 * Math.PI);
+            context.fill();
+            context.stroke();
+
+            //лівий прямокутник (переміщується)
+            context.beginPath();
+            context.rect(xc - 3 * koef + shiftX, yc + shiftY, 2 * koef, 1 * koef);
+            context.fill();
+            context.stroke();
+
+            //праве коло (переміщується і масштабується)
+            context.save();
+            context.translate(xc + 1 * koef + shiftX, yc - 1 * koef + shiftY);
+            context.scale(scaleVal, scaleVal);
+            context.beginPath();
+            context.arc(0, 0, 1 * koef, 0, 2 * Math.PI);
+            context.fill();
+            context.stroke();
+            context.restore();
+
+            //верхній квадрат №1 (переміщується і скошується)
+            context.save();
+            context.translate(xc + 2 * koef + shiftX, yc - 2 * koef + shiftY);
+            context.transform(1, 0, skewVal, 1, 0, 0);
+            context.beginPath();
+            context.rect(0, 0, 1 * koef, 1 * koef);
+            context.fill();
+            context.stroke();
+            context.restore();
+
+            //верхній квадрат №2 (статичний)
+            context.beginPath();
+            context.rect(xc + 3 * koef, yc - 1 * koef, 1 * koef, 1 * koef);
+            context.fill();
+            context.stroke();
+
+            //ромб (переміщується і обертається)
+            context.save();
+            context.translate(xc + 3 * koef + shiftX, yc + 1 * koef + shiftY);
+            context.rotate(angle);
+            context.beginPath();
+            context.moveTo(0, -1 * koef);
+            context.lineTo(1 * koef, 0);
+            context.lineTo(0, 1 * koef);
+            context.lineTo(-1 * koef, 0);
+            context.closePath();
+            context.fill();
+            context.stroke();
+            context.restore();
+
+            //нижній квадрат біля осі Y (статичний)
+            context.beginPath();
+            context.rect(xc, yc + 1 * koef, 1 * koef, 1 * koef);
+            context.fill();
+            context.stroke();
+
+            //нижній прямокутник (статичний)
+            context.beginPath();
+            context.rect(xc + 1 * koef, yc + 2 * koef, 2 * koef, 1 * koef);
+            context.fill();
+            context.stroke();
+
+            //правий нижній квадрат (статичний)
+            context.beginPath();
+            context.rect(xc + 4 * koef, yc + 1 * koef, 1 * koef, 1 * koef);
+            context.fill();
+            context.stroke();
+        }
+    </script>
+
+</body>
+</html>
